@@ -1,4 +1,7 @@
 # Axle Works
+
+[Open the live demo](https://tatanasilejkina725-maker.github.io/axle-works/)
+
 A mobile-friendly repair enquiry prototype for an independent garage. Built with AI assistance using HTML, CSS and plain JavaScript.
 
 A customer describes a symptom in their own words, selects a callback window, then previews and copies a message. The shop receives the vehicle details and context without asking the customer to diagnose the problem.
