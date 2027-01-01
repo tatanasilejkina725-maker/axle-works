@@ -1,0 +1,21 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Axle Works | Repair enquiry</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;background:#102527;color:#f8f4e9;font:17px/1.5 system-ui;padding:4vw}header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:2px}b{color:#dcfc64}main{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin:5vw auto}h1{font-size:clamp(44px,6vw,86px);line-height:1;letter-spacing:-.055em;margin:28px 0}p{max-width:400px;color:#bed0ca}form{background:#f8f4e9;color:#102527;padding:clamp(20px,3vw,44px);border-radius:24px}input,select,textarea,button{display:block;width:100%;font:inherit;padding:12px;border:1px solid #bdc5bd;border-radius:9px;background:white;color:inherit;margin:5px 0 16px}label,button{font-weight:650;font-size:15px}button{background:#dcfc64;cursor:pointer;border:none;padding:17px}button:hover{background:#bce733}small{display:block;font-size:13px}svg{width:95%;margin:24px 0}footer{border-top:1px solid #476260;padding:18px 0;font-size:11px}@media(max-width:740px){main{grid-template-columns:1fr}svg{display:none}header{font-size:11px}}
+</style>
+<header><strong><b>///</b> AXLE WORKS</strong> GARAGE DEMO</header>
+<main><section><b>01 / REPAIR ENQUIRIES</b><h1>Tell us what<br>feels <b>off.</b></h1><p>A noise, a warning light or a change in handling? Describe what you noticed. No need to diagnose it yourself.</p>
+<svg viewBox="0 0 480 155" fill="none" stroke="#dcfc64" stroke-width="3"><path d="M22 116L12 97 23 62 91 51 142 15Q152 9 252 13L339 56 432 70 461 91 464 116H414A41 41 0 0 0 332 116H138A41 41 0 0 0 56 116Z M117 51L154 23H191V53Z M205 23H249L312 56 205 53Z M201 54V103H311L317 58 M28 75H49M429 87H454"/><circle cx="97" cy="116" r="31"/><circle cx="373" cy="116" r="31"/><path stroke-width="12" d="M89 116h16m260 0h16"/></svg></section>
+<form id="request"><label>Vehicle<input name="car" required maxlength=70 pattern=".*\S.*" placeholder="2017 Ford Fiesta"></label>
+<label>What needs attention?<select name="issue"><option>Brakes</option><option>Warning light</option><option>Noise or vibration</option><option>Bodywork or welding</option><option>Something else</option></select></label>
+<label>What happens and when?<textarea name="detail" required rows=3 maxlength=500 placeholder="I hear a squeak when braking at low speed."></textarea></label>
+<label>Best time to call<select name="time"><option>Morning</option><option>Afternoon</option><option>Any time</option></select></label>
+<button>Preview my enquiry →</button><small>Demo only. Nothing is sent or booked.</small>
+<div id="result" hidden><h3>Your message</h3><textarea readonly id="draft" rows=7 aria-label="Message preview"></textarea><button type=button id="copy">Copy message</button><small id="status" role=status></small></div></form></main>
+<footer>AXLE WORKS &nbsp; / &nbsp; CONCEPT SITE <span>UK &nbsp; • &nbsp; EN</span></footer>
+<script>
+const el=id=>document.getElementById(id);
+function compose(car,issue,detail,time){return 'Hello, could you take a look at my '+car.trim()+'?\n\n'+issue+': '+detail.trim()+'\n\nPlease let me know your next available slot. Best time to call: '+time.toLowerCase()+'.'}
+el('request').oninput=()=>el('result').hidden=true;
+el('request').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('detail').trim())return e.target.elements.detail.focus();el('draft').value=compose(...['car','issue','detail','time'].map(k=>f.get(k)));el('result').hidden=false;el('status').textContent='';el('draft').focus()};
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('draft').value);el('status').textContent='Copied.'}catch{el('draft').select();el('status').textContent='Use your device’s Copy command.'}}
+</script></html>
